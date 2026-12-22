@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: fatoora
+      POSTGRES_USER: fatoora
+      POSTGRES_PASSWORD: fatoora
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fatoora"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-change-me-in-production-please-use-a-long-random-value}
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
+      DATABASE_URL: postgres://fatoora:fatoora@db:5432/fatoora
+      CSRF_TRUSTED_ORIGINS: http://localhost:8080
+      SECURE_SSL_REDIRECT: "False"
+      JWT_COOKIE_SECURE: "False" # local http only; keep True behind HTTPS
+      SEED_DEMO: ${SEED_DEMO:-1}
+    depends_on:
+      db: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+
+volumes:
+  pgdata:

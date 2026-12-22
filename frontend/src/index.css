@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Ledger palette: deep Saudi green ink on warm paper. Semantic tokens switch with the theme. */
+:root {
+  --paper: #f7f3ea;
+  --card: #fffdf8;
+  --ink: #14201b;
+  --muted: #5f6b64;
+  --line: #e3dccb;
+  --brand: #0b3d2e;
+  --brand-ink: #f4ecd8;
+  --accent: #b8862b;
+  --ok: #1f7a4d;
+  --warn: #b45309;
+  --bad: #b42318;
+}
+.dark {
+  --paper: #0c1411;
+  --card: #121c18;
+  --ink: #e9efe9;
+  --muted: #93a19a;
+  --line: #24332c;
+  --brand: #3fb68b;
+  --brand-ink: #062118;
+  --accent: #e0b25b;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-paper font-sans text-ink; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+  input, select, textarea { @apply text-ink; }
+}
+
+@utility num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+@utility card { @apply rounded-2xl border border-line bg-card; }
+@utility field { @apply w-full rounded-xl border border-line bg-card px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20; }
+@utility label { @apply mb-1 block text-xs font-medium text-muted; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-brand text-brand-ink hover:opacity-90; }
+@utility btn-ghost { @apply btn border border-line bg-card hover:border-brand; }
+
+/* Printed invoice: hide the app chrome, keep only the document. */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .print-sheet { border: 0 !important; box-shadow: none !important; }
+}
