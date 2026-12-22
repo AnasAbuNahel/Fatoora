@@ -20,6 +20,7 @@ services:
       DATABASE_URL: postgres://fatoora:fatoora@db:5432/fatoora
       CSRF_TRUSTED_ORIGINS: http://localhost:8080
       SECURE_SSL_REDIRECT: "False"
+      NUM_PROXIES: "1" # nginx in front
       JWT_COOKIE_SECURE: "False" # local http only; keep True behind HTTPS
       SEED_DEMO: ${SEED_DEMO:-1}
     depends_on:
